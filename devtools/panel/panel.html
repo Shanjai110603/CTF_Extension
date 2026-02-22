@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Assistant Panel</title>
+    <link rel="stylesheet" href="panel.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>CTF Assistant</h1>
+            <div class="actions">
+                <button id="scan-btn" class="primary-btn">Scan Page</button>
+                <button id="clear-btn" class="secondary-btn">Clear</button>
+                <button id="export-btn" class="secondary-btn">Export</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Home</button>
+            <button class="tab-btn" data-tab="security">Security ⚠️</button>
+            <button class="tab-btn" data-tab="endpoints">Endpoints</button>
+            <button class="tab-btn" data-tab="network">Traffic</button>
+            <button class="tab-btn" data-tab="dom">DOM</button>
+            <button class="tab-btn" data-tab="js">JS</button>
+            <button class="tab-btn" data-tab="inputs">Forms</button>
+            <button class="tab-btn" data-tab="storage">Storage</button>
+            <button class="tab-btn" data-tab="discovery">Discovery</button>
+            <button class="tab-btn" data-tab="payloads">Payloads</button>
+            <button class="tab-btn" data-tab="decoder">Decoder</button>
+        </nav>
+
+        <main class="content-area">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="card summary-card">
+                    <h2>Flags Found</h2>
+                    <div id="flags-list" class="results-list">
+                        <div class="empty-state">No flags detected yet.</div>
+                    </div>
+                </div>
+                <!-- ... (stats card) ... -->
+                <div class="card summary-card">
+                    <h2>Quick Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Hidden Elements</span>
+                            <span id="stat-hidden" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Suspicious JS</span>
+                            <span id="stat-js" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Network Hits</span>
+                            <span id="stat-network" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack (New) -->
+                <div class="card summary-card">
+                    <h2>Technologies Detected</h2>
+                    <div id="tech-stack" class="tech-container">
+                        <span class="text-muted">Analyzing...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Tab (Professional) -->
+            <section id="security" class="tab-content">
+                <div class="card">
+                    <h2>Security Alerts</h2>
+                    <div id="security-alerts" class="results-list">
+                        <div class="empty-state">No active security alerts.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Endpoints Tab (Professional) -->
+            <section id="endpoints" class="tab-content">
+                <div class="card">
+                    <h2>Discovered Endpoints</h2>
+                    <div id="endpoints-list" class="results-list"></div>
+                </div>
+            </section>
+
+            <!-- Page Elements Tab -->
+            <section id="dom" class="tab-content">
+                <div class="toolbar">
+                    <input type="text" id="dom-filter" placeholder="Search page elements...">
+                </div>
+                <div id="dom-results" class="results-container"></div>
+            </section>
+
+            <!-- Scripts Tab -->
+            <section id="js" class="tab-content">
+                <div class="toolbar">
+                    <button id="scan-js-btn" class="primary-btn">Scan Scripts</button>
+                </div>
+                <div id="js-results" class="results-list"></div>
+            </section>
+
+            <!-- Forms Tab -->
+            <section id="inputs" class="tab-content">
+                <div class="toolbar">
+                    <button id="scan-inputs-btn" class="primary-btn">Find Forms & Inputs</button>
+                </div>
+                <div id="inputs-results" class="results-list"></div>
+            </section>
+
+            <!-- Traffic Tab -->
+            <section id="network" class="tab-content">
+                <div class="toolbar">
+                    <label><input type="checkbox" id="capture-network" checked> Record Traffic</label>
+                    <button id="clear-network">Clear</button>
+                </div>
+                <div class="table-container">
+                    <table id="network-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>URL</th>
+                                <th>Status</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="network-details" class="details-panel hidden">
+                    <button class="close-details">x</button>
+                    <h3>Request Details</h3>
+                    <pre id="request-preview"></pre>
+                </div>
+            </section>
+
+            <!-- Storage Tab -->
+            <section id="storage" class="tab-content">
+                <div class="split-view">
+                    <div class="storage-section">
+                        <h3>LocalStorage</h3>
+                        <div id="local-storage-results"></div>
+                    </div>
+                    <div class="storage-section">
+                        <h3>SessionStorage</h3>
+                        <div id="session-storage-results"></div>
+                    </div>
+                    <div class="storage-section">
+                        <h3>Cookies</h3>
+                        <div id="cookies-results"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discovery Tab -->
+            <section id="discovery" class="tab-content">
+                <div class="toolbar">
+                    <button id="start-discovery-btn" class="primary-btn">Enum Hidden Files (Path Hunter)</button>
+                </div>
+                <div id="path-hunter-results" class="results-list"></div>
+                <hr>
+
+                <!-- GraphQL Section -->
+                <div id="graphql-section"></div>
+                <hr>
+
+                <!-- Subdomain Section -->
+                <div id="subdomain-results"></div>
+                <hr>
+
+                <h3>Links found in DOM</h3>
+                <div id="discovery-results" class="results-list"></div>
+            </section>
+
+            <!-- Payloads Tab (New) -->
+            <section id="payloads" class="tab-content">
+                <div class="card">
+                    <h2>Payload Chest</h2>
+                    <div id="payload-chest"></div>
+                </div>
+            </section>
+
+            <!-- Decoder Tab -->
+            <section id="decoder" class="tab-content">
+                <div class="decoder-grid">
+                    <div class="input-group">
+                        <label>Input</label>
+                        <textarea id="decoder-input" placeholder="Paste text here..."></textarea>
+                    </div>
+                    <div class="controls">
+                        <button class="decode-btn" data-type="base64">From Base64</button>
+                        <button class="decode-btn" data-type="hex">From Hex</button>
+                        <button class="decode-btn" data-type="url">URL Decode</button>
+                        <button class="decode-btn" data-type="rot13">ROT13</button>
+                        <button class="decode-btn" data-type="md5">MD5</button>
+                        <button class="decode-btn" data-type="sha1">SHA1</button>
+                        <button class="decode-btn" data-type="sha256">SHA256</button>
+                        <button class="decode-btn" data-type="auto">Auto-Detect</button>
+                    </div>
+                    <div class="output-group">
+                        <label>Output</label>
+                        <textarea id="decoder-output" readonly></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="panel.js"></script>
+</body>
+
+</html>

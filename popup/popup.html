@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <header>
+        <h2>CTF Assistant</h2>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="scan">Quick Scan</button>
+        <button class="tab-btn" data-tab="decoder">Decoder</button>
+    </nav>
+
+    <!-- Scan Tab -->
+    <section id="scan" class="tab-content active">
+        <button id="scan-btn" class="primary" style="width: 100%">Scan Current Page</button>
+
+        <div class="scan-result">
+            <div class="stat-row">
+                <span class="stat-label">Status:</span>
+                <span id="scan-status" class="stat-val">Ready</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Flags Found:</span>
+                <span id="count-flags" class="stat-val">-</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Hidden Items:</span>
+                <span id="count-hidden" class="stat-val">-</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Scripts:</span>
+                <span id="count-scripts" class="stat-val">-</span>
+            </div>
+            <hr style="border-color: #30363d">
+            <div id="flags-preview" style="word-break: break-all; font-family: monospace;"></div>
+        </div>
+    </section>
+
+    <!-- Decoder Tab -->
+    <section id="decoder" class="tab-content">
+        <textarea id="decoder-input" placeholder="Paste Base64, Hex etc..."></textarea>
+        <div class="btn-grid">
+            <button class="decode-btn" data-type="base64">Base64</button>
+            <button class="decode-btn" data-type="hex">Hex</button>
+            <button class="decode-btn" data-type="url">URL</button>
+            <button class="decode-btn" data-type="rot13">ROT13</button>
+        </div>
+        <textarea id="decoder-output" placeholder="Output result..." readonly></textarea>
+    </section>
+
+    <div class="footer">
+        For <strong>Network Traffic</strong> & <strong>Deep Analysis</strong>,<br>
+        Open <strong>DevTools (F12)</strong> > <strong>CTF Assistant</strong>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+
+</html>
